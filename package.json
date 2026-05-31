@@ -1,0 +1,14 @@
+{
+  "name": "tiktok-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for TikTok AI Agent",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "express": "latest",
+    "cors": "latest"
+  }
+}
