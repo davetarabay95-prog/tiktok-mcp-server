@@ -10,6 +10,32 @@ app.get('/', (req, res) => {
   res.json({ status: 'TikTok MCP Server running ✅' });
 });
 
+// OAuth metadata endpoint (required by Claude)
+app.get('/.well-known/oauth-authorization-server', (req, res) => {
+  res.json({
+    issuer: 'https://tiktok-mcp-server-c7e8.onrender.com',
+    authorization_endpoint: 'https://tiktok-mcp-server-c7e8.onrender.com/auth',
+    token_endpoint: 'https://tiktok-mcp-server-c7e8.onrender.com/token',
+    response_types_supported: ['code'],
+    grant_types_supported: ['authorization_code']
+  });
+});
+
+// Auth endpoint
+app.get('/auth', (req, res) => {
+  const { redirect_uri, state } = req.query;
+  res.redirect(`${redirect_uri}?code=tiktok-mcp-code&state=${state}`);
+});
+
+// Token endpoint
+app.post('/token', (req, res) => {
+  res.json({
+    access_token: 'tiktok-mcp-token',
+    token_type: 'Bearer',
+    expires_in: 86400
+  });
+});
+
 // MCP endpoint
 app.post('/mcp', (req, res) => {
   const { method, params } = req.body;
@@ -74,7 +100,7 @@ app.post('/mcp', (req, res) => {
             script: args.script,
             voice: args.voice || 'Joanna',
             puter_code: `puter.ai.txt2speech(\`${args.script}\`)`,
-            instructions: 'Use this Puter.js code to generate free unlimited audio'
+            instructions: 'Use Puter.js to generate free unlimited audio'
           })
         }]
       });
