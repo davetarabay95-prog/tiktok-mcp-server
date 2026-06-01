@@ -5,12 +5,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Health check
-app.get('/', (req, res) => {
-  res.json({ status: 'TikTok MCP Server running ✅' });
+// Tell Claude no auth required
+app.get('/.well-known/oauth-protected-resource', (req, res) => {
+  res.json({
+    resource: 'https://tiktok-mcp-server-c7e8.onrender.com',
+    authorization_servers: []
+  });
 });
 
-// OAuth metadata endpoint (required by Claude)
+// OAuth metadata endpoint
 app.get('/.well-known/oauth-authorization-server', (req, res) => {
   res.json({
     issuer: 'https://tiktok-mcp-server-c7e8.onrender.com',
@@ -34,6 +37,11 @@ app.post('/token', (req, res) => {
     token_type: 'Bearer',
     expires_in: 86400
   });
+});
+
+// Health check
+app.get('/', (req, res) => {
+  res.json({ status: 'TikTok MCP Server running ✅' });
 });
 
 // MCP endpoint
